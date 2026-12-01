@@ -80,7 +80,14 @@ ArgumentError: wrong number of arguments (given 2, expected 1)
 
 Then you’re facing the problem with compatibility of JRuby 9.4 with `multi_json` that is used via `elastic-transport` gem. `multi_json` is trying to pick the best serializer for requests and responses. The version of `multi_json` that is used by `elasticsearch-ruby` contains a bug that prevents using it on JRuby 9.4 with the default `json` gem.
 
+Exact incompatibility is:
+
+* JRuby 9.4
+* `multi_json` is older than `1.21.2`
+* `json` is 3.0.0+
+
 To work around it, upgrade to JRuby 10, or add another JSON library supported by `multi_json`, such as `oj` or `gson`, to your Gemfile. `multi_json` will use it instead of `json`.
+
 
 ## More Help [_more_help]
 
