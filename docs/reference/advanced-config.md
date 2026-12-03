@@ -283,6 +283,9 @@ By default, the [MultiJSON](https://rubygems.org/gems/multi_json) library is use
 
 The serialization component is pluggable, though, so you can write your own by including the `Elastic::Transport::Transport::Serializer::Base` module, implementing the required contract, and passing it to the client as the `serializer_class` or `serializer` parameter.
 
+::::{note}
+On JRuby 9.4 this can pick a broken adapter; see [Troubleshoot](/reference/troubleshoot.md#ruby-jruby-json).
+::::
 
 ## Exception Handling [exception-handling]
 
