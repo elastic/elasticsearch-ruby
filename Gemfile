@@ -41,3 +41,7 @@ group :development, :test do
   gem 'rspec'
   gem 'rubocop', '>= 1.51' unless defined?(JRUBY_VERSION)
 end
+
+if defined?(JRUBY_VERSION)
+  gem 'json', '< 3' if JRUBY_VERSION.start_with?('9.4.') # See https://github.com/elastic/elastic-transport-ruby/pull/132
+end
