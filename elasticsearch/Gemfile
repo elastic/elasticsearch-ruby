@@ -33,3 +33,7 @@ end
 if RUBY_VERSION >= '3.0'
   gem 'opentelemetry-sdk', require: false
 end
+
+if defined?(JRUBY_VERSION)
+  gem 'json', '< 3' if JRUBY_VERSION.start_with?('9.4.') # See https://github.com/elastic/elastic-transport-ruby/pull/132
+end
