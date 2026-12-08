@@ -39,3 +39,7 @@ group :development do
     gem 'i18n', '1.14'
   end
 end
+
+if defined?(JRUBY_VERSION)
+  gem 'json', '< 3' if JRUBY_VERSION.start_with?('9.4.') # See https://github.com/elastic/elastic-transport-ruby/pull/132
+end
