@@ -1,11 +1,11 @@
-name: main
+name: "9.5"
 on:
   push:
     branches:
-      - main
+      - "9.5"
   pull_request:
     branches:
-      - main
+      - "9.5"
 jobs:
   test-main:
     env:
