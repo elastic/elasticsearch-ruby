@@ -13,12 +13,12 @@ steps:
         ruby_source:
           - ruby
         transport:
-          - '8.5'
+          - '8.6'
       adjustments:
         - with: # JRuby tests
             ruby: '9.4'
             ruby_source: jruby
-            transport: '8.5'
+            transport: '8.6'
         - with: # Test for main branch of transport
             ruby: '4.0'
             ruby_source: ruby
