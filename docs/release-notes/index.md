@@ -20,6 +20,20 @@ To check for security updates, go to [Security announcements for the Elastic sta
 % ### Fixes [elasticsearch-ruby-client-next-fixes]
 % *
 
+## 9.6.0 [elasticsearch-ruby-client-9.6.0-release-notes]
+
+### Features and enhancements [elasticsearch-ruby-client-9.6.0-features-enhancements]
+
+#### Gem
+
+* Tested versions of Ruby for 9.6.0:
+  * Ruby MRI: `3.3`, `3.4`, `4.0`
+  * JRuby `9.3`, `9.4`, `10.0`
+
+#### Elasticsearch API
+
+* Compatibility with Elasticsearch 9.6.0
+
 ## 9.5.0 [elasticsearch-ruby-client-9.5.0-release-notes]
 
 ### Features and enhancements [elasticsearch-ruby-client-9.5.0-features-enhancements]
