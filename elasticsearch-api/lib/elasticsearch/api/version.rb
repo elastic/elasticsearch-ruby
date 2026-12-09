@@ -18,6 +18,6 @@
 module Elasticsearch
   module API
     VERSION = '9.4.3'.freeze
-    ES_SPECIFICATION_COMMIT = '84a2141415f45cd5078d0785c5686f801d479e6f'.freeze
+    ES_SPECIFICATION_COMMIT = '411cbe0cd4fa8afb6e1d4efd1ddfb6c3f755cac7'.freeze
   end
 end
