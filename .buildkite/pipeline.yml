@@ -10,23 +10,22 @@ steps:
           - '4.0'
           - '3.4'
           - '3.3'
-          - '3.2'
         ruby_source:
           - ruby
         transport:
-          - '8.4'
+          - '8.6'
       adjustments:
         - with: # JRuby tests
             ruby: '9.4'
             ruby_source: jruby
-            transport: '8.4'
+            transport: '8.6'
         - with: # Test for main branch of transport
-            ruby: '3.4'
+            ruby: '4.0'
             ruby_source: ruby
             transport: main
     env:
       RUBY_VERSION: '{{ matrix.ruby }}'
-      STACK_VERSION: 9.4.0-SNAPSHOT
+      STACK_VERSION: 9.7.0-SNAPSHOT
       ES_YAML_TESTS_BRANCH: main
       TRANSPORT_VERSION: '{{ matrix.transport }}'
       RUBY_SOURCE: '{{ matrix.ruby_source }}'

@@ -31,3 +31,7 @@ if ENV['TRANSPORT_VERSION'] == 'main'
 end
 
 gem 'opentelemetry-sdk', require: false if Gem::Version.new(RUBY_VERSION) >= Gem::Version.new('3.0')
+if defined?(JRUBY_VERSION)
+  gem 'manticore', platform: :jruby
+  gem 'json', '< 3' if JRUBY_VERSION.start_with?('9.4.') # See https://github.com/elastic/elastic-transport-ruby/pull/132
+end

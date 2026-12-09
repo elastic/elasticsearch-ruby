@@ -15,7 +15,7 @@
 # specific language governing permissions and limitations
 # under the License.
 
-require 'cgi'
+require 'cgi/escape'
 require 'multi_json'
 require 'elasticsearch/api/version'
 require 'elasticsearch/api/utils'
@@ -57,6 +57,8 @@ module Elasticsearch
                       :cluster,
                       :connector,
                       :dangling_indices,
+                      :data_recovery,
+                      :encryption,
                       :enrich,
                       :eql,
                       :esql,
@@ -73,6 +75,7 @@ module Elasticsearch
                       :machine_learning,
                       :nodes,
                       :project,
+                      :prometheus,
                       :query_rules,
                       :search_application,
                       :searchable_snapshots,

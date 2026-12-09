@@ -48,14 +48,6 @@ module Elasticsearch
       # performs some preflight checks, launches the request, and returns a
       # {https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-tasks task} you can use to cancel or get the status of the task.
       # Elasticsearch creates a record of this task as a document at `.tasks/task/${taskId}`.
-      # **Waiting for active shards**
-      # `wait_for_active_shards` controls how many copies of a shard must be active
-      # before proceeding with the request. See {https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-create#operation-create-wait_for_active_shards `wait_for_active_shards`}
-      # for details. `timeout` controls how long each write request waits for unavailable
-      # shards to become available. Both work exactly the way they work in the
-      # {https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-bulk Bulk API}. Update by query uses scrolled searches, so you can also
-      # specify the `scroll` parameter to control how long it keeps the search context
-      # alive, for example `?scroll=10m`. The default is 5 minutes.
       # **Throttling update requests**
       # To control the rate at which update by query issues batches of update operations, you can set `requests_per_second` to any positive decimal number.
       # This pads each batch with a wait time to throttle the rate.
@@ -95,6 +87,7 @@ module Elasticsearch
       # @option arguments [String, Array] :index A comma-separated list of data streams, indices, and aliases to search.
       #  It supports wildcards (`*`).
       #  To search all data streams or indices, omit this parameter or use `*` or `_all`. (*Required*)
+      # @option arguments [String, Array<String>] :_slice The slice identifiers for a slice-enabled index (`index.slice.enabled` set to `true`): a single slice, a comma-separated list such as `tenant-a,tenant-b`, or `_all` to target all slices.
       # @option arguments [Boolean] :allow_no_indices A setting that does two separate checks on the index expression.
       #  If `false`, the request returns an error (1) if any wildcard expression
       #  (including `_all` and `*`) resolves to zero matching indices or (2) if the
@@ -132,8 +125,10 @@ module Elasticsearch
       #  This is different than the update API's `refresh` parameter, which causes just the shard that received the request to be refreshed.
       # @option arguments [Boolean] :request_cache If `true`, the request cache is used for this request.
       #  It defaults to the index-level setting.
-      # @option arguments [Float] :requests_per_second The throttle for this request in sub-requests per second. Server default: -1.
+      # @option arguments [Float] :requests_per_second The maximum number of documents to update per second, across the entire update_by_query operation (including slices).
+      #  It can be either `-1` to turn off throttling or any decimal number like `1.7` or `12` to throttle to that level. Server default: -1.
       # @option arguments [String, Array<String>] :routing A custom value used to route operations to a specific shard.
+      #  Not allowed when `index.slice.enabled` is `true` for the target index; use `_slice` instead.
       # @option arguments [Time] :scroll The period to retain the search context for scrolling. Server default: 5m.
       # @option arguments [Integer] :scroll_size The size of the scroll request that powers the operation. Server default: 1000.
       # @option arguments [Time] :search_timeout An explicit timeout for each search request.
@@ -157,7 +152,8 @@ module Elasticsearch
       # @option arguments [Integer, String] :wait_for_active_shards The number of shard copies that must be active before proceeding with the operation.
       #  Set to `all` or any positive integer up to the total number of shards in the index (`number_of_replicas+1`).
       #  The `timeout` parameter controls how long each write request waits for unavailable shards to become available.
-      #  Both work exactly the way they work in the bulk API. Server default: 1.
+      #  Both work exactly the way they work in the bulk API.
+      #  Update by query uses scrolled searches, so you can also specify the `scroll` parameter to control how long it keeps the search context alive, for example `?scroll=10m`. Server default: 1.
       # @option arguments [Boolean] :wait_for_completion If `true`, the request blocks until the operation is complete.
       #  If `false`, Elasticsearch performs some preflight checks, launches the request, and returns a task ID that you can use to cancel or get the status of the task.
       #  Elasticsearch creates a record of this task as a document at `.tasks/task/${taskId}`. Server default: true.
@@ -180,7 +176,7 @@ module Elasticsearch
       def update_by_query(arguments = {})
         request_opts = { endpoint: arguments[:endpoint] || 'update_by_query' }
 
-        defined_params = [:index].each_with_object({}) do |variable, set_variables|
+        defined_params = [:index, :_slice].each_with_object({}) do |variable, set_variables|
           set_variables[variable] = arguments[variable] if arguments.key?(variable)
         end
         request_opts[:defined_params] = defined_params unless defined_params.empty?
@@ -194,8 +190,14 @@ module Elasticsearch
 
         _index = arguments.delete(:index)
 
+        __slice = arguments.delete(:_slice)
+
         method = Elasticsearch::API::HTTP_POST
-        path   = "#{Utils.listify(_index)}/_update_by_query"
+        path   = if _index && __slice
+                   "#{Utils.listify(_index)}/#{Utils.listify(__slice)}/_update_by_query"
+                 else
+                   "#{Utils.listify(_index)}/_update_by_query"
+                 end
         params = Utils.process_params(arguments)
 
         Elasticsearch::API::Response.new(

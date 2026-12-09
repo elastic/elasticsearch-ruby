@@ -23,12 +23,9 @@ module Elasticsearch
     module Esql
       module Actions
         # Delete an ES|QL view.
-        # Deletes a stored ES|QL view.
-        # This functionality is in technical preview and may be changed or removed in a future
-        # release. Elastic will apply best effort to fix any issues, but features in technical
-        # preview are not subject to the support SLA of official GA features.
+        # Deletes a stored ES|QL view. Deleting a reserved view fails.
         #
-        # @option arguments [String] :name The view name to remove. (*Required*)
+        # @option arguments [String, Array] :name The view name to remove. (*Required*)
         # @option arguments [Boolean] :error_trace When set to `true` Elasticsearch will include the full stack trace of errors
         #  when they occur.
         # @option arguments [String, Array<String>] :filter_path Comma-separated list of filters in dot notation which reduce the response
@@ -42,7 +39,7 @@ module Elasticsearch
         #  this option for debugging only.
         # @option arguments [Hash] :headers Custom HTTP headers
         #
-        # @see https://www.elastic.co/docs/api/doc/elasticsearch#TODO
+        # @see https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-esql-delete-view
         #
         def delete_view(arguments = {})
           request_opts = { endpoint: arguments[:endpoint] || 'esql.delete_view' }

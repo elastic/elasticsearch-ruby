@@ -22,11 +22,12 @@ module Elasticsearch
   module API
     module SearchableSnapshots
       module Actions
-        # Clear the cache.
+        # Clear the searchable snapshots shared cache.
         # Clear indices and data streams from the shared cache for partially mounted indices.
-        # This functionality is in technical preview and may be changed or removed in a future
-        # release. Elastic will apply best effort to fix any issues, but features in technical
-        # preview are not subject to the support SLA of official GA features.
+        # This functionality is experimental and is not ready for production usage. Experimental
+        # features may change or be removed at any time. Elastic will work to fix any issues, but
+        # experimental features are not subject to the support SLA of official GA features. Specific
+        # Support terms apply.
         #
         # @option arguments [String, Array] :index A comma-separated list of data streams, indices, and aliases to clear from the cache.
         #  It supports wildcards (`*`).
