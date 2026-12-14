@@ -23,7 +23,7 @@ module Elasticsearch
     module Prometheus
       module Actions
         # Get Prometheus metric metadata.
-        # Get the type and unit of the metrics in time series data streams, over a fixed 24-hour lookback.
+        # Get the type and unit of the metrics in time series data streams, over a 24-hour lookback unless `esql.query.metrics_info_max_time_range` is set below 24 hours on Elasticsearch 9.7.0 and later.
         # The `help` field is always an empty string.
         # The endpoint mirrors the Prometheus `/api/v1/metadata` endpoint, without `match[]`, `start` and `end`.
         # This functionality is in technical preview and is ready for evaluation. Use with

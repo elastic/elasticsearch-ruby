@@ -23,9 +23,9 @@ module Elasticsearch
     module DataRecovery
       module Actions
         # Start a recovery.
-        # Start recovering indices and data streams from a recovery point.
+        # Start recovering indices and data streams from a backup.
         # This API is intended for internal operator use.
-        # Depending on the mode, the sources are either replaced with their state at the recovery point, over the data that currently exists,
+        # Depending on the mode, the sources are either replaced with their state at the backup, over the data that currently exists,
         # or recovered under new names.
         # The recovery runs in the background, so the API returns with a `202 Accepted` status once it has started.
         # This functionality is subject to potential breaking changes within a
