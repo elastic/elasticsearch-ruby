@@ -53,6 +53,9 @@ module Elasticsearch
         # At that point, Elasticsearch will try to allocate any replicas and may decide to relocate the primary shard to another node.
         # **Wait for active shards**
         # Because the clone operation creates a new index to clone the shards to, the wait for active shards setting on index creation applies to the clone index action as well.
+        # **Security requirements for aliases**
+        # If the request body defines `aliases`, you need the `manage` index privilege on each of those aliases and on the target index.
+        # Your permissions on each alias must be a subset of your permissions on the target index.
         #
         # @option arguments [String] :index Name of the source index to clone. (*Required*)
         # @option arguments [String] :target Name of the target index to create. (*Required*)
