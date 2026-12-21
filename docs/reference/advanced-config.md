@@ -132,7 +132,7 @@ client.search(index: 'myindex', q: 'title:test', headers: {user_agent: "My App"}
 
 ## Identifying running tasks with X-Opaque-Id [x-opaque-id]
 
-The X-Opaque-Id header allows to track certain calls, or associate certain tasks with the client that started them (refer to [the documentation](https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-tasks)). To use this feature, you need to set an id for `opaque_id` on the client on each request. Example:
+The X-Opaque-Id header allows to track certain calls, or associate certain tasks with the client that started them (refer to [the documentation](https://www.elastic.co/docs/api/elasticsearch/group/endpoint-tasks)). To use this feature, you need to set an id for `opaque_id` on the client on each request. Example:
 
 ```ruby
 client = Elasticsearch::Client.new
@@ -216,7 +216,7 @@ You can also set a `delay_on_retry` value in milliseconds. This will add a delay
 
 {{es}} dynamically discovers new nodes in the cluster by default. You can leverage this in the client, and periodically check for new nodes to spread the load.
 
-To retrieve and use the information from the [Nodes Info API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-nodes-info) on every 10,000th request:
+To retrieve and use the information from the [Nodes Info API](https://www.elastic.co/docs/api/elasticsearch/operation/operation-nodes-info) on every 10,000th request:
 
 ```ruby
 Elasticsearch::Client.new(hosts: ['localhost:9200', 'localhost:9201'], reload_connections: true)

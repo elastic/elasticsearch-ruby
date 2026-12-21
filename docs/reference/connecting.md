@@ -156,7 +156,7 @@ SHA256 Fingerprint=A5:2D:D9:35:11:E8:C6:04:5E:21:F1:66:54:B7:7C:9E:E0:F3:4A:EA:2
 
 ### API Key authentication [auth-api-key]
 
-You can also use [ApiKey](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-security-create-api-key) authentication.
+You can also use [ApiKey](https://www.elastic.co/docs/api/elasticsearch/operation/operation-security-create-api-key) authentication.
 
 ::::{note}
 If you provide both basic authentication credentials and the ApiKey configuration, the ApiKey takes precedence.
