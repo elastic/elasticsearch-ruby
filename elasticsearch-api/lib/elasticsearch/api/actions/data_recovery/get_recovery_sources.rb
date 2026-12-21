@@ -23,19 +23,19 @@ module Elasticsearch
     module DataRecovery
       module Actions
         # Get recovery sources.
-        # Get the logical sources captured at an exact recovery point in the platform-managed data recovery repository.
+        # Get the logical sources captured in a backup in the platform-managed data recovery repository.
         # This API is intended for internal operator use. Repository, snapshot, and policy identifiers are not exposed.
         # This functionality is subject to potential breaking changes within a
         # minor version, meaning that your referencing code may break when this
         # library is upgraded.
         #
-        # @option arguments [String, Array<String>] :expression A comma-separated list of source expressions to match. Wildcards and exclusions prefixed with `-` are supported. (*Required*)
-        # @option arguments [Boolean] :include_incomplete_sources If `true`, include logical sources that were not completely captured in the recovery point.
+        # @option arguments [String] :backup_id The identifier of the backup, as returned when listing backups. (*Required*)
+        # @option arguments [Boolean] :include_incomplete_sources If `true`, include logical sources that were not completely captured in the backup.
         # @option arguments [Time] :master_timeout The period to wait for the master node.
         #  If the master node is not available before the timeout expires, the request fails and returns an error.
         #  To indicate that the request should never timeout, set it to `-1`. Server default: 30s.
-        # @option arguments [String, Time] :recovery_point_end_time The exact end time of the recovery point. (*Required*)
         # @option arguments [Integer] :size The maximum number of matching sources to return. The value must be between 1 and 1000. Server default: 100.
+        # @option arguments [String, Array<String>] :source_patterns A comma-separated list of source patterns to match. Wildcards and exclusions prefixed with `-` are supported. (*Required*)
         # @option arguments [Boolean] :error_trace When set to `true` Elasticsearch will include the full stack trace of errors
         #  when they occur.
         # @option arguments [String, Array<String>] :filter_path Comma-separated list of filters in dot notation which reduce the response
@@ -52,13 +52,22 @@ module Elasticsearch
         def get_recovery_sources(arguments = {})
           request_opts = { endpoint: arguments[:endpoint] || 'data_recovery.get_recovery_sources' }
 
+          defined_params = [:backup_id].each_with_object({}) do |variable, set_variables|
+            set_variables[variable] = arguments[variable] if arguments.key?(variable)
+          end
+          request_opts[:defined_params] = defined_params unless defined_params.empty?
+
+          raise ArgumentError, "Required argument 'backup_id' missing" unless arguments[:backup_id]
+
           arguments = arguments.clone
           headers = arguments.delete(:headers) || {}
 
           body = nil
 
+          _backup_id = arguments.delete(:backup_id)
+
           method = Elasticsearch::API::HTTP_GET
-          path   = '_data_recovery/sources'
+          path   = "_data_recovery/backups/#{Utils.listify(_backup_id)}/sources"
           params = Utils.process_params(arguments)
 
           Elasticsearch::API::Response.new(

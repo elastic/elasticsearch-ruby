@@ -46,6 +46,9 @@ module Elasticsearch
         # * The number of primary shards in the target index must be a factor of the number of primary shards in the source index. The source index must have more primary shards than the target index.
         # * The index must not contain more than 2,147,483,519 documents in total across all shards that will be shrunk into a single shard on the target index as this is the maximum number of docs that can fit into a single shard.
         # * The node handling the shrink process must have sufficient free disk space to accommodate a second copy of the existing index.
+        # **Security requirements for aliases**
+        # If the request body defines `aliases`, you need the `manage` index privilege on each of those aliases and on the target index.
+        # Your permissions on each alias must be a subset of your permissions on the target index.
         #
         # @option arguments [String] :index Name of the source index to shrink. (*Required*)
         # @option arguments [String] :target Name of the target index to create. (*Required*)
@@ -79,7 +82,6 @@ module Elasticsearch
           end
           request_opts[:defined_params] = defined_params unless defined_params.empty?
 
-          raise ArgumentError, "Required argument 'body' missing" unless arguments[:body]
           raise ArgumentError, "Required argument 'index' missing" unless arguments[:index]
           raise ArgumentError, "Required argument 'target' missing" unless arguments[:target]
 
