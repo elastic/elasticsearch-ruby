@@ -113,7 +113,7 @@ client.bulk(body: body)
 
 ## Searching for a document [ex-search]
 
-This example uses the same data that is used in the [Find structure API documentation](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-text-structure-find-structure).
+This example uses the same data that is used in the [Find structure API documentation](https://www.elastic.co/docs/api/elasticsearch/operation/operation-text-structure-find-structure).
 
 First, bulk index it:
 
