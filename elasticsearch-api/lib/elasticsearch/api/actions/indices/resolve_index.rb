@@ -40,7 +40,9 @@ module Elasticsearch
         #  complete set of resolved indices, aliases or data streams is empty after all
         #  expressions are evaluated. If `true`, index expressions that resolve to no
         #  indices are allowed and the request returns an empty result. Server default: true.
-        # @option arguments [String, Array<String>] :mode Filter indices by index mode - standard, lookup, time_series, etc. Comma-separated list of IndexMode. Empty means no filter.
+        # @option arguments [String, Array<String>] :mode Filter indices by a comma-separated list of index modes, such as `standard`, `lookup`, or `time_series`. Omit `mode` to disable filtering.
+        #  When an index-mode filter is applied, remote clusters that do not support it are skipped and listed in the response's `skipped_clusters` field.
+        #  On Elastic Stack, this behavior starts in 9.7.0.
         # @option arguments [Boolean] :error_trace When set to `true` Elasticsearch will include the full stack trace of errors
         #  when they occur.
         # @option arguments [String, Array<String>] :filter_path Comma-separated list of filters in dot notation which reduce the response
