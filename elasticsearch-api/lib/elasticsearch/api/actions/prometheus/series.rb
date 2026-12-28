@@ -40,9 +40,19 @@ module Elasticsearch
         #  An alias is accepted and index privileges are checked against that alias name.
         # @option arguments [Array<String>] :match[] Repeated series selectors, for example `up{job="prometheus"}`. At least one is required. (*Required*)
         # @option arguments [String] :start The start of the time range, as an RFC 3339 timestamp or Unix time in seconds.
-        #  Defaults to 24 hours before `end`.
+        #  Defaults to 24 hours before `end`.On Serverless and on Elasticsearch 9.7.0 and later, this value is the lower bound of the range.
+        #  If it is at most one day before `end`, the endpoint reads from this value.
+        #  If it is earlier than that, the endpoint instead reads from one day before `end`, and the response includes a warning.
+        #  The default of 24 hours before `end` is within that limit, so it is read in full.On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far before `end` this value is honored.
+        #  To remove the limit, use a setting value of `-1`.
+        #  `esql.query.metrics_info_max_time_range` is not available on Serverless.
         # @option arguments [String] :end The end of the time range, as an RFC 3339 timestamp or Unix time in seconds.
-        #  Defaults to the current time.
+        #  Defaults to the current time.On Serverless and on Elasticsearch 9.7.0 and later, this value is the upper bound of the range.
+        #  The one-day limit is counted back from this value: the endpoint reads the most recent day that ends at `end`, or from `start` if `start` is later than one day before `end`.
+        #  The limit does not move `end`.
+        #  If this value is in the future, the limit is counted back from the current time instead.On Elasticsearch 9.7.0 and later, `esql.query.metrics_info_max_time_range` changes how far back from this value is read.
+        #  To remove the limit, use a setting value of `-1`.
+        #  `esql.query.metrics_info_max_time_range` is not available on Serverless.
         # @option arguments [Integer] :limit The maximum number of series to return.
         #  `0` means no limit from the request.
         #  The cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting. Server default: 0.

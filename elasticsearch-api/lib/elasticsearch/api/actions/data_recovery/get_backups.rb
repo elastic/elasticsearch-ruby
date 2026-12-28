@@ -22,22 +22,24 @@ module Elasticsearch
   module API
     module DataRecovery
       module Actions
-        # Get recovery points.
-        # Get recovery points from the platform-managed data recovery repository.
+        # Get backups.
+        # Get backups from the platform-managed data recovery repository.
         # This API is intended for internal operator use.
-        # Recovery points are returned in descending order by end time. Repository,
+        # Backups are returned in descending order by end time. Repository,
         # snapshot, and policy identifiers are not exposed.
         # This functionality is subject to potential breaking changes within a
         # minor version, meaning that your referencing code may break when this
         # library is upgraded.
         #
-        # @option arguments [String, Time] :end_time_before Return only recovery points whose end time is earlier than this value.
-        #  The boundary is exclusive and can be set to the last recovery point's
+        # @option arguments [String, Time] :end_time_before Return only backups whose end time is earlier than this value.
+        #  The boundary is exclusive and can be set to the last backup's
         #  end time to retrieve the next page.
         # @option arguments [Time] :master_timeout The period to wait for the master node.
         #  If the master node is not available before the timeout expires, the request fails and returns an error.
         #  To indicate that the request should never timeout, set it to `-1`. Server default: 30s.
-        # @option arguments [Integer] :size The maximum number of recovery points to return. The value must be between 1 and 1000. Server default: 100.
+        # @option arguments [Integer] :size The maximum number of backups to return. The value must be between 1 and 1000. Server default: 100.
+        # @option arguments [String, Time] :start_time_before Return only backups whose start time is earlier than this value.
+        #  The boundary is exclusive.
         # @option arguments [Boolean] :error_trace When set to `true` Elasticsearch will include the full stack trace of errors
         #  when they occur.
         # @option arguments [String, Array<String>] :filter_path Comma-separated list of filters in dot notation which reduce the response
@@ -51,8 +53,8 @@ module Elasticsearch
         #  this option for debugging only.
         # @option arguments [Hash] :headers Custom HTTP headers
         #
-        def get_recovery_points(arguments = {})
-          request_opts = { endpoint: arguments[:endpoint] || 'data_recovery.get_recovery_points' }
+        def get_backups(arguments = {})
+          request_opts = { endpoint: arguments[:endpoint] || 'data_recovery.get_backups' }
 
           arguments = arguments.clone
           headers = arguments.delete(:headers) || {}
@@ -60,7 +62,7 @@ module Elasticsearch
           body = nil
 
           method = Elasticsearch::API::HTTP_GET
-          path   = '_data_recovery/points'
+          path   = '_data_recovery/backups'
           params = Utils.process_params(arguments)
 
           Elasticsearch::API::Response.new(
