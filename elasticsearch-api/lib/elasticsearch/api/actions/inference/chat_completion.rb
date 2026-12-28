@@ -58,7 +58,7 @@ module Elasticsearch
         # @option arguments [Boolean] :pretty If set to `true` the returned JSON will be "pretty-formatted". Only use
         #  this option for debugging only.
         # @option arguments [Hash] :headers Custom HTTP headers
-        # @option arguments [Hash] :body chat_completion_request
+        # @option arguments [Hash] :body chat_completion
         #
         # @see https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-inference-chat-completion
         #
